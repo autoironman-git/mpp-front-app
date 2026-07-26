@@ -66,14 +66,15 @@ export default function CalendarSheet({
           ))}
           {Array.from({ length: daysInMonth }, (_, i) => {
             const d = new Date(ym.y, ym.m, i + 1);
+            const iso = toISO(d);
             const within = dayKey(d) >= dayKey(today) && dayKey(d) <= dayKey(max);
             const sel = value != null && dayKey(value) === dayKey(d);
             return (
               <button
-                key={i}
+                key={iso}
                 onClick={() => {
                   if (!within) return;
-                  onSelect(toISO(d));
+                  onSelect(iso);
                   onClose();
                 }}
                 style={{

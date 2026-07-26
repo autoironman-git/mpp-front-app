@@ -13,7 +13,7 @@ if (typeof window !== "undefined" && process.env.NEXT_PUBLIC_POSTHOG_KEY) {
     // ui_host is the PostHog app domain (no ".i."), per the proxy strategy
     // in mpp-admin-portal/docs/archived/posthog-analytics.md
     ui_host: (process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com").replace(".i.posthog.com", ".posthog.com"),
-    defaults: "2025-05-24",
+    defaults: "2026-05-30",
     capture_pageleave: true,
   });
   posthog.register({

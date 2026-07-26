@@ -124,7 +124,7 @@ export default function AccountScreen() {
   }
 
   return (
-    <div className="mp-screen-bg" style={{ margin: "0 auto", display: "flex", minHeight: "100svh", width: "100%", maxWidth: 440, flexDirection: "column" }}>
+    <div className="mp-screen-bg" style={{ margin: "0 auto", display: "flex", minHeight: "100dvh", width: "100%", maxWidth: 440, flexDirection: "column" }}>
       <header className="mp-glass" style={{ position: "sticky", top: 0, zIndex: 20, display: "flex", alignItems: "center", gap: 12, borderBottom: "1px solid #eadccb", padding: "12px 10px" }}>
         <button onClick={() => router.push("/")} aria-label="Back" style={{ display: "flex", height: 36, width: 36, alignItems: "center", justifyContent: "center", borderRadius: 9999, background: "#fff", color: "#294d40" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m15 18-6-6 6-6" /></svg>
