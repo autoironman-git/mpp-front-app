@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  /* MuseumPapa design tokens (from MuseumPapa.dc.html) */
+  --color-brand: #0f6e56;
+  --color-brand-light: #178a6b;
+  --color-brand-hover: #16795d;
+  --color-ink: #294d40;
+  --color-ink-2: #4c6357;
+  --color-muted: #7e9488;
+  --color-faint: #9aa79f;
+  --color-warm-ink: #26221a;
+  --color-warm-muted: #8a8078;
+  --color-warm-mid: #6b665c;
+  --color-canvas: #fdf2e7;
+  --color-list-bg: #fbf7f1;
+  --color-sheet: #f6f3ee;
+  --color-line: #ece2d6;
+  --color-line-2: #eadccb;
+  --color-line-3: #e5decf;
+  --color-hairline: #e3ddd0;
+  --color-ok: #2f9163;
+  --color-limited: #c2691a;
+  --color-danger: #b3261e;
+  --color-warn-ink: #8a5a12;
+  --color-warn-border: #f0d9b0;
+  --color-warn-bg: #fdf3e3;
+  --color-heart: #e0556b;
+  --color-pickup: #e8a23d;
+  --color-pickup-ink: #b26f14;
+  --color-return: #dd6c3c;
+  --color-return-ink: #b14e27;
+  --color-email-border: #9bcfbf;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+
+  --animate-pulse-soft: mpPulse 1.6s ease-in-out infinite;
+  --animate-spin-fast: mpSpin 0.8s linear infinite;
+  --animate-slide-up: mpSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade: mpFade 0.2s ease;
+  --animate-pop: mpPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+
+  @keyframes mpPulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  @keyframes mpSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes mpSlideUp {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes mpFade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes mpPop {
+    from {
+      transform: scale(0.9);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--color-brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-brand-hover);
+}
+
+input,
+textarea {
+  font-family: inherit;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-muted);
+}
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  -webkit-text-fill-color: var(--color-ink);
+  caret-color: var(--color-ink);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Screen background: warm radial peach, as in the prototype */
+.mp-screen-bg {
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(
+    132% 64% at 50% -10%,
+    #fff9f1 0%,
+    #ffeede 30%,
+    #ffe1c7 56%,
+    rgba(255, 225, 199, 0) 82%
+  );
+  background-repeat: no-repeat;
+}
+
+/* Glass surfaces (headers, footers, floating buttons) */
+.mp-glass {
+  background: rgba(255, 248, 240, 0.72);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+}
+
+/* Primary button gradient */
+.mp-btn-primary {
+  background: linear-gradient(180deg, #178a6b, #0f6e56);
+  box-shadow:
+    0 2px 8px rgba(15, 110, 86, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-weight: 700;
+}
